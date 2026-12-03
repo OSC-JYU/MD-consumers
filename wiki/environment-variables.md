@@ -18,7 +18,7 @@
 
 | Variable | Default | Description |
 |---|---|---|
-| `DEV_URL` | `null` | Override service URL (bypasses all discovery) |
+| `DEV_URL` | `null` | Service address; wins over everything else. Order: `DEV_URL`, `provider.base_url` (`CONFIG_JSON_PATH`), descriptor `dev_url`, descriptor `local_url` (the last two only without Nomad), Nomad discovery (`NOMAD_HCL_PATH`). See README, "External services" |
 | `NOMAD_HCL_PATH` | `null` | Explicit path to Nomad job spec file. Enables Nomad mode and overrides all other Nomad HCL path resolution. |
 | `SERVICE_JSON_PATH` | `null` | Explicit path to service descriptor JSON |
 | `SERVICE_DESCRIPTOR_PATH` | `null` | Alias for `SERVICE_JSON_PATH` |

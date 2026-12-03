@@ -5,7 +5,7 @@
 //
 // provider: {
 //   name, base_url (DEV_URL overrides it), api_key_env, auth_header ("authorization" | "api-key"), api_version,
-//   headers, model_map, timeout_ms, retry, store, strict_json,
+//   headers, extra_body, model_map, timeout_ms, retry, store, strict_json,
 //   max_tokens_param ("max_tokens" | "max_completion_tokens"), json_mode ("schema" | "object")
 // }
 
@@ -79,6 +79,8 @@ export function chatBody(request, config = provider) {
     }
   }
   if (config.store === false) body.store = false;
+  // Server-specific fields, e.g. vLLM's chat_template_kwargs to switch thinking off.
+  if (config.extra_body && typeof config.extra_body === 'object') Object.assign(body, config.extra_body);
   return body;
 }
 
